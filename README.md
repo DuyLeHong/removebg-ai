@@ -80,13 +80,17 @@ On iPhone and iPad the app uses Apple's Vision framework on iOS 17+ with U²-Net
 
 ## Guides
 
-- [How to remove the background from a photo: the complete guide](https://removebg-ai.app/blog/remove-background-from-photo-guide/)
-- [How to make a transparent PNG on iPhone or Android](https://removebg-ai.app/blog/transparent-png-on-phone/)
-- [How to make a passport or ID photo with a white background](https://removebg-ai.app/blog/passport-photo-white-background/)
-- [How to cut out hair and fur cleanly](https://removebg-ai.app/blog/cut-out-hair-and-fur/)
-- [Product photos with a white background](https://removebg-ai.app/blog/product-photos-white-background/)
-- [How to change the background of a photo](https://removebg-ai.app/blog/change-photo-background/)
-- [On-device vs cloud background removal](https://removebg-ai.app/blog/on-device-vs-cloud-background-removal/)
+- [How to Remove the Background from a Photo: The Complete Guide (2026)](https://removebg-ai.app/blog/remove-background-from-photo-guide/)
+- [How to Make a Transparent PNG on iPhone or Android](https://removebg-ai.app/blog/transparent-png-on-phone/)
+- [How to Make a Passport or ID Photo with a White Background at Home](https://removebg-ai.app/blog/passport-photo-white-background/)
+- [Product Photos with a White Background: A Guide for Online Sellers](https://removebg-ai.app/blog/product-photos-white-background/)
+- [How to Turn a Photo into a Sticker on Your Phone](https://removebg-ai.app/blog/photo-to-sticker/)
+- [How to Cut Out Hair and Fur Cleanly When Removing a Background](https://removebg-ai.app/blog/cut-out-hair-and-fur/)
+- [How to Change the Background of a Photo on Your Phone](https://removebg-ai.app/blog/change-photo-background/)
+- [How to Make a Professional Profile Picture with Your Phone](https://removebg-ai.app/blog/professional-profile-picture/)
+- [How to Make a Logo or Signature Transparent](https://removebg-ai.app/blog/transparent-logo-signature/)
+- [How to Make a YouTube Thumbnail with a Cutout Photo of Yourself](https://removebg-ai.app/blog/youtube-thumbnail-cutout/)
+- [On-Device vs Cloud Background Removal: Privacy, Speed and Quality](https://removebg-ai.app/blog/on-device-vs-cloud-background-removal/)
 
 The website is available in 47 languages, for example [Español](https://removebg-ai.app/es/), [Português](https://removebg-ai.app/pt-br/), [Tiếng Việt](https://removebg-ai.app/vi/) and [简体中文](https://removebg-ai.app/zh-cn/).
 
