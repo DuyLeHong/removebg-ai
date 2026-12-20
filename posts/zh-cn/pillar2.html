@@ -1,0 +1,71 @@
+<!-- title: 在设备上用 AI 抠图：为什么你的照片不需要离开手机 -->
+<!-- labels: 端侧AI, 隐私, 抠图, onnxruntime-web, Core ML -->
+<p><img src="https://removebg-ai.app/assets/blog/on-device-vs-cloud-background-removal.jpg" alt="在手机本地运行 AI" width="1200"><br><small>图片：Dan Nelson，来自 Unsplash</small></p>
+
+<p><i>我是 Duy Le，<a href="https://removebg-ai.app/zh-cn/">BG Eraser AI</a> 的开发者。这是一款适用于 iPhone、Android 和网页的抠图工具，下载量超过 840,000 次。下面是我把它从云端 API 改为在用户设备本地运行 AI 时学到的经验。</i></p>
+
+<h2>每张照片都上传的问题</h2>
+
+<p>多年来，应用里去除背景的常见做法很简单：把照片发到服务器，在那里运行大模型，再把抠好的图传回来。我的应用以前也是这样。这种方式有三个用户很少看到的代价：</p>
+
+<ul>
+<li><b>隐私。</b>自拍、证件照、孩子的照片、文件：人们抠的往往是非常私人的照片。每上传一次，别人的电脑上就多了一份副本。</li>
+<li><b>速度和稳定性。</b>网络慢时，上传比 AI 本身还慢；没有网络就完全用不了。</li>
+<li><b>费用。</b>每次 API 调用都要花钱，这笔费用最后变成了水印、点数或订阅。</li>
+</ul>
+
+<p>现在的手机都有神经网络引擎，运行分割模型不到一秒。于是我重做了应用，让 AI 在设备上运行，照片从不离开设备。</p>
+
+<h2>在哪里运行什么</h2>
+
+<table border="1" cellpadding="6">
+<tr><th>平台</th><th>模型</th><th>运行环境</th></tr>
+<tr><td>iPhone 和 iPad（iOS 17+）</td><td>Apple Vision 主体提取，U²-Net 作为备用</td><td>Vision / Core ML</td></tr>
+<tr><td>Android（7.0+）</td><td>设备端分割模型</td><td>LiteRT</td></tr>
+<tr><td>网页浏览器</td><td>快速模式用 U²-Netp（4.5 MB），精细边缘用 8 位量化的 IS-Net（46 MB）</td><td>onnxruntime-web（WebAssembly）</td></tr>
+</table>
+
+<p><img src="https://removebg-ai.app/assets/shots/zh-cn/2.webp" alt="BG Eraser AI 中用于精细边缘的智能画笔" width="360"></p>
+
+<h2>转换过程中的经验</h2>
+
+<h3>1. 模型只决定一半的效果</h3>
+
+<p>没有哪个模型能完美处理所有照片。复杂背景前的细发、玻璃，或手里拿着东西的人，总会有几处出错。用户真正需要的是快速修正的办法：擦除和恢复画笔、沿边缘走的智能画笔、魔棒和套索。十秒钟手动修好三处，胜过等待一个"更好"的云端模型。</p>
+
+<p><img src="https://removebg-ai.app/assets/blog/cut-out-hair-and-fur-ba.jpg" alt="前后对比：在设备上抠出的毛发" width="1200"><br><small>前后对比：使用 BG Eraser AI 去除背景。图片：ALMA，来自 Unsplash</small></p>
+
+<h3>2. 用用户的真实照片比较模型，而不是基准测试</h3>
+
+<p>我用人们真正会编辑的照片对比了 Apple Vision 和 U²-Net：自拍、宠物、商品、食物、签名。在大多数照片上 Vision 的边缘更干净，所以应用优先使用 Vision，并保留 U²-Net 作为备用，而不是按论文挑一个"赢家"。</p>
+
+<h3>3. 小模型足以完成第一遍</h3>
+
+<p>在网页上，4.5 MB 的 U²-Netp 模型在普通笔记本上一到两秒就能给出可用的抠图，即使是单线程。需要更细头发的人可以打开"更好的边缘"，一次性下载更大的 IS-Net 模型并缓存在浏览器里。大多数访客根本用不到。</p>
+
+<h3>4. 缓存模型，而不是照片</h3>
+
+<p>在浏览器中，模型文件通过 Cache API 保存，第二次打开即可立即开始。照片只留在内存里，关闭标签页就消失。用户图片的任何内容都不会被保存或发送。</p>
+
+<h3>5. 离线可用，用户会注意到</h3>
+
+<p>因为一切都在本地运行，应用在飞机上、信号弱或关闭移动数据时都能用。而且每张照片都没有服务器费用，所以应用不需要水印或点数。</p>
+
+<h2>网页版的工作原理</h2>
+
+<ol>
+<li>页面把照片缩放到模型输入尺寸（320 像素或 1024 像素）。</li>
+<li>Web Worker 把像素转换成归一化张量，并用 onnxruntime-web 运行 ONNX 模型。</li>
+<li>输出图被拉伸到 0 到 255，缩放回原始尺寸，作为 alpha 通道。</li>
+<li>你可以下载原始分辨率的透明 PNG。</li>
+</ol>
+
+<p>GitHub 项目页上有简短的代码讲解：<a href="https://github.com/DuyLeHong/removebg-ai">github.com/DuyLeHong/removebg-ai</a>。你可以在<a href="https://removebg-ai.app/zh-cn/tool/">在线抠图工具</a>上试试效果。</p>
+
+<h2>本地运行总是更好吗？</h2>
+
+<p>不一定。在特别难的照片上，云端大模型可能会稍好一些，云服务也能通过 API 处理成千上万张图片。但对于人们日常在手机上做的事，比如<a href="https://removebg-ai.app/zh-cn/blog/passport-photo-white-background/">证件照</a>、<a href="https://removebg-ai.app/zh-cn/blog/product-photos-white-background/">商品图</a>、<a href="https://removebg-ai.app/zh-cn/blog/photo-to-sticker/">贴纸</a>或<a href="https://removebg-ai.app/zh-cn/blog/professional-profile-picture/">头像</a>，设备端 AI 快速、私密且足够好，剩下的交给手动工具。详细对比在这里：<a href="https://removebg-ai.app/zh-cn/blog/on-device-vs-cloud-background-removal/">本地抠图与云端抠图</a>。</p>
+
+<h2>试试 BG Eraser AI</h2>
+
+<p>BG Eraser AI 在你的设备上一键去除任何照片的背景。透明 PNG，无水印。可在 <a href="https://apps.apple.com/app/id1415773887">App Store</a>（"AI抠图 - 一键去除照片背景"）、<a href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025&amp;hl=zh-CN">Google Play</a>（"抠图神器 - 一键去除照片背景"）以及网页 <a href="https://removebg-ai.app/zh-cn/">removebg-ai.app</a> 上使用，支持 45 种语言。</p>

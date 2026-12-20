@@ -1,0 +1,71 @@
+<!-- title: On-Device AI Background Removal: Why Your Photos Don't Need to Leave Your Phone -->
+<!-- labels: on-device AI, privacy, background remover, onnxruntime-web, Core ML -->
+<p><img src="https://removebg-ai.app/assets/blog/on-device-vs-cloud-background-removal.jpg" alt="A phone running AI on the device" width="1200"><br><small>Photo: Dan Nelson on Unsplash</small></p>
+
+<p><i>I'm Duy Le, the developer of <a href="https://removebg-ai.app/">BG Eraser AI</a>, a background remover for iPhone, Android and the web with more than 840,000 downloads. This is what I learned moving it from cloud APIs to AI that runs on the user's own device.</i></p>
+
+<h2>The problem with uploading every photo</h2>
+
+<p>For years, the usual way to remove a background in an app was simple: send the photo to a server, run a big model there, send the cutout back. My app worked like that too. It has three costs that users rarely see:</p>
+
+<ul>
+<li><b>Privacy.</b> Selfies, ID photos, children, documents: people cut out very personal pictures. Every upload is a copy of that picture on someone else's computer.</li>
+<li><b>Speed and reliability.</b> On a slow connection the upload takes longer than the AI itself, and with no connection it doesn't work at all.</li>
+<li><b>Money.</b> Each API call costs something. That cost ends up as a watermark, a credit system or a subscription.</li>
+</ul>
+
+<p>Phones today have neural engines that are fast enough to run a segmentation model in well under a second. So I rebuilt the app so the AI runs on the device, and the photo never leaves it.</p>
+
+<h2>What runs where</h2>
+
+<table border="1" cellpadding="6">
+<tr><th>Platform</th><th>Model</th><th>Runtime</th></tr>
+<tr><td>iPhone and iPad (iOS 17+)</td><td>Apple Vision subject lifting, U²-Net as a fallback</td><td>Vision / Core ML</td></tr>
+<tr><td>Android (7.0+)</td><td>Segmentation model on the device</td><td>LiteRT</td></tr>
+<tr><td>Web browser</td><td>U²-Netp (4.5 MB) for fast mode, IS-Net quantized to 8-bit (46 MB) for finer edges</td><td>onnxruntime-web (WebAssembly)</td></tr>
+</table>
+
+<p><img src="https://removebg-ai.app/assets/shots/en/2.webp" alt="Smart brush for precise edges in BG Eraser AI" width="360"></p>
+
+<h2>Lessons from the switch</h2>
+
+<h3>1. The model is only half the result</h3>
+
+<p>No model is perfect on every photo. Thin hair against a busy background, glass, or a person holding an object will always have a few wrong spots. What users really need is a quick way to fix them: erase and restore brushes, a smart brush that follows edges, a magic wand and a lasso. Fixing three spots by hand in ten seconds beats waiting for a "better" cloud model.</p>
+
+<p><img src="https://removebg-ai.app/assets/blog/cut-out-hair-and-fur-ba.jpg" alt="Before and after: fur cut out on the device" width="1200"><br><small>Before and after: background removed with BG Eraser AI. Photo: ALMA on Unsplash</small></p>
+
+<h3>2. Compare models on your users' photos, not on benchmarks</h3>
+
+<p>I tested Apple Vision against U²-Net on the kinds of photos people actually edit: selfies, pets, products, food, signatures. For most of these photos Vision gave cleaner edges, so the app uses Vision first and keeps U²-Net as a fallback, instead of picking one winner from a paper.</p>
+
+<h3>3. Small models are good enough for a first pass</h3>
+
+<p>On the web, a 4.5 MB U²-Netp model gives a usable cutout in a second or two on a normal laptop, even single-threaded. For people who need finer hair, a "Better edges" switch downloads a larger IS-Net model once and caches it in the browser. Most visitors never need it.</p>
+
+<h3>4. Cache the model, not the photo</h3>
+
+<p>In the browser the model file is stored with the Cache API, so the second visit starts instantly. The photo itself stays in memory and disappears when you close the tab. Nothing about the user's image is stored or sent.</p>
+
+<h3>5. Offline is a feature people notice</h3>
+
+<p>Because everything runs locally, the apps work on a plane, on a weak mobile signal, or with mobile data turned off. It also means there is no server bill per photo, so the apps don't need a watermark or credits.</p>
+
+<h2>How the browser version works</h2>
+
+<ol>
+<li>The page resizes the photo to the model input (320 px or 1024 px).</li>
+<li>A Web Worker turns the pixels into a normalized float tensor and runs the ONNX model with onnxruntime-web.</li>
+<li>The output map is stretched to 0 to 255, scaled back to the original size and used as the alpha channel.</li>
+<li>You download a transparent PNG at the original resolution.</li>
+</ol>
+
+<p>A short code walkthrough is in the project page on GitHub: <a href="https://github.com/DuyLeHong/removebg-ai">github.com/DuyLeHong/removebg-ai</a>. You can try the result at <a href="https://removebg-ai.app/tool/">removebg-ai.app/tool</a>.</p>
+
+<h2>Is on-device always better?</h2>
+
+<p>Not always. A large cloud model can still be a little better on very hard photos, and a cloud service can process thousands of images through an API. But for the everyday jobs people do on a phone, such as a <a href="https://removebg-ai.app/blog/passport-photo-white-background/">passport photo</a>, a <a href="https://removebg-ai.app/blog/product-photos-white-background/">product photo</a>, a <a href="https://removebg-ai.app/blog/photo-to-sticker/">sticker</a> or a <a href="https://removebg-ai.app/blog/professional-profile-picture/">profile picture</a>, on-device AI is fast, private and good enough, and the manual tools cover the rest. The detailed comparison is here: <a href="https://removebg-ai.app/blog/on-device-vs-cloud-background-removal/">On-device vs cloud background removal</a>.</p>
+
+<h2>Try BG Eraser AI</h2>
+
+<p>BG Eraser AI removes the background from any photo in one tap, right on your device. Transparent PNG, no watermark. It is available on the <a href="https://apps.apple.com/app/id1415773887">App Store</a> ("Background Eraser &amp; Remover AI"), on <a href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025">Google Play</a> ("Remove BG: Background Eraser") and on the web at <a href="https://removebg-ai.app/">removebg-ai.app</a>, in 45 languages.</p>

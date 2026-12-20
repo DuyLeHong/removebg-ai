@@ -1,0 +1,71 @@
+<!-- title: Remover fundo com IA no próprio aparelho: por que suas fotos não precisam sair do celular -->
+<!-- labels: IA no aparelho, privacidade, remover fundo, onnxruntime-web, Core ML -->
+<p><img src="https://removebg-ai.app/assets/blog/on-device-vs-cloud-background-removal.jpg" alt="Um celular rodando IA no próprio aparelho" width="1200"><br><small>Foto: Dan Nelson no Unsplash</small></p>
+
+<p><i>Eu sou Duy Le, o desenvolvedor do <a href="https://removebg-ai.app/pt-br/">BG Eraser AI</a>, um removedor de fundo para iPhone, Android e web com mais de 840.000 downloads. Isto é o que aprendi ao trocar as APIs na nuvem por uma IA que roda no próprio aparelho do usuário.</i></p>
+
+<h2>O problema de enviar cada foto</h2>
+
+<p>Durante anos, o jeito comum de remover um fundo num app era simples: mandar a foto para um servidor, rodar um modelo grande lá e devolver o recorte. O meu app também funcionava assim. Isso tem três custos que o usuário quase nunca vê:</p>
+
+<ul>
+<li><b>Privacidade.</b> Selfies, fotos de documento, crianças, papéis: as pessoas recortam imagens muito pessoais. Cada envio é uma cópia dessa foto no computador de outra pessoa.</li>
+<li><b>Velocidade e confiabilidade.</b> Com internet lenta, o envio demora mais que a própria IA, e sem internet não funciona.</li>
+<li><b>Dinheiro.</b> Cada chamada de API custa algo. Esse custo vira marca d'água, sistema de créditos ou assinatura.</li>
+</ul>
+
+<p>Os celulares de hoje têm motores neurais capazes de rodar um modelo de segmentação em menos de um segundo. Então refiz o app para a IA rodar no aparelho, e a foto nunca sair dele.</p>
+
+<h2>O que roda e onde</h2>
+
+<table border="1" cellpadding="6">
+<tr><th>Plataforma</th><th>Modelo</th><th>Motor</th></tr>
+<tr><td>iPhone e iPad (iOS 17+)</td><td>Recorte de assunto do Apple Vision, U²-Net como reserva</td><td>Vision / Core ML</td></tr>
+<tr><td>Android (7.0+)</td><td>Modelo de segmentação no aparelho</td><td>LiteRT</td></tr>
+<tr><td>Navegador</td><td>U²-Netp (4,5 MB) no modo rápido, IS-Net quantizado em 8 bits (46 MB) para bordas mais finas</td><td>onnxruntime-web (WebAssembly)</td></tr>
+</table>
+
+<p><img src="https://removebg-ai.app/assets/shots/pt-br/2.webp" alt="Pincel inteligente para bordas precisas no BG Eraser AI" width="360"></p>
+
+<h2>O que aprendi com a mudança</h2>
+
+<h3>1. O modelo é só metade do resultado</h3>
+
+<p>Nenhum modelo é perfeito em todas as fotos. Cabelo fino sobre fundo carregado, vidro ou uma pessoa segurando um objeto sempre terão alguns pontos errados. O que o usuário precisa de verdade é um jeito rápido de corrigir: pincéis para apagar e restaurar, um pincel inteligente que segue as bordas, varinha mágica e laço. Corrigir três pontos à mão em dez segundos é melhor que esperar um modelo "melhor" na nuvem.</p>
+
+<p><img src="https://removebg-ai.app/assets/blog/cut-out-hair-and-fur-ba.jpg" alt="Antes e depois: pelos recortados no aparelho" width="1200"><br><small>Antes e depois: fundo removido com BG Eraser AI. Foto: ALMA no Unsplash</small></p>
+
+<h3>2. Compare modelos com as fotos dos seus usuários, não com benchmarks</h3>
+
+<p>Testei o Apple Vision contra o U²-Net com o tipo de foto que as pessoas realmente editam: selfies, pets, produtos, comida, assinaturas. Na maioria dessas fotos o Vision deu bordas mais limpas, então o app usa o Vision primeiro e mantém o U²-Net como reserva, em vez de escolher um vencedor a partir de um artigo científico.</p>
+
+<h3>3. Modelos pequenos bastam para a primeira passada</h3>
+
+<p>Na web, um modelo U²-Netp de 4,5 MB gera um recorte útil em um ou dois segundos num notebook comum, mesmo com uma só thread. Para quem precisa de cabelo mais fino, a opção "Bordas melhores" baixa uma vez um modelo IS-Net maior e guarda no navegador. A maioria dos visitantes nunca precisa.</p>
+
+<h3>4. Guarde em cache o modelo, não a foto</h3>
+
+<p>No navegador, o arquivo do modelo fica na Cache API, então a segunda visita começa na hora. A foto fica só na memória e some quando você fecha a aba. Nada da imagem do usuário é salvo ou enviado.</p>
+
+<h3>5. Funcionar offline é algo que as pessoas percebem</h3>
+
+<p>Como tudo roda localmente, os apps funcionam no avião, com sinal fraco ou com os dados móveis desligados. E como não há conta de servidor por foto, os apps não precisam de marca d'água nem de créditos.</p>
+
+<h2>Como funciona a versão para navegador</h2>
+
+<ol>
+<li>A página redimensiona a foto para o tamanho de entrada do modelo (320 px ou 1024 px).</li>
+<li>Um Web Worker transforma os pixels num tensor normalizado e roda o modelo ONNX com onnxruntime-web.</li>
+<li>O mapa de saída é esticado de 0 a 255, volta ao tamanho original e vira o canal alfa.</li>
+<li>Você baixa um PNG transparente na resolução original.</li>
+</ol>
+
+<p>Um passo a passo curto do código está na página do projeto no GitHub: <a href="https://github.com/DuyLeHong/removebg-ai">github.com/DuyLeHong/removebg-ai</a>. Você pode testar o resultado na ferramenta para <a href="https://removebg-ai.app/pt-br/tool/">remover fundo online</a>.</p>
+
+<h2>No aparelho é sempre melhor?</h2>
+
+<p>Nem sempre. Um modelo grande na nuvem pode ser um pouco melhor em fotos muito difíceis, e um serviço na nuvem processa milhares de imagens por API. Mas para as tarefas do dia a dia no celular, como uma <a href="https://removebg-ai.app/pt-br/blog/passport-photo-white-background/">foto 3x4</a>, uma <a href="https://removebg-ai.app/pt-br/blog/product-photos-white-background/">foto de produto</a>, uma <a href="https://removebg-ai.app/pt-br/blog/photo-to-sticker/">figurinha</a> ou uma <a href="https://removebg-ai.app/pt-br/blog/professional-profile-picture/">foto de perfil</a>, a IA no aparelho é rápida, privada e suficiente, e as ferramentas manuais cobrem o resto. A comparação detalhada está aqui: <a href="https://removebg-ai.app/pt-br/blog/on-device-vs-cloud-background-removal/">Remover fundo no aparelho ou na nuvem</a>.</p>
+
+<h2>Experimente o BG Eraser AI</h2>
+
+<p>O BG Eraser AI remove o fundo de qualquer foto com um toque, direto no seu aparelho. PNG transparente, sem marca d'água. Está disponível na <a href="https://apps.apple.com/app/id1415773887">App Store</a> ("Remover Fundo da Foto: Apagar"), no <a href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025&amp;hl=pt-BR">Google Play</a> ("Remover Fundo de Foto com IA") e na web em <a href="https://removebg-ai.app/pt-br/">removebg-ai.app</a>, em 45 idiomas.</p>

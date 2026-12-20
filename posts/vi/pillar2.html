@@ -1,0 +1,71 @@
+<!-- title: Xóa nền ảnh bằng AI ngay trên điện thoại: vì sao ảnh của bạn không cần rời khỏi máy -->
+<!-- labels: AI trên thiết bị, quyền riêng tư, xóa nền ảnh, onnxruntime-web, Core ML -->
+<p><img src="https://removebg-ai.app/assets/blog/on-device-vs-cloud-background-removal.jpg" alt="Điện thoại chạy AI ngay trên máy" width="1200"><br><small>Ảnh: Dan Nelson trên Unsplash</small></p>
+
+<p><i>Mình là Duy Le, người làm <a href="https://removebg-ai.app/vi/">BG Eraser AI</a>, ứng dụng xóa nền ảnh cho iPhone, Android và web với hơn 840.000 lượt tải. Đây là những điều mình rút ra khi chuyển app từ API trên cloud sang AI chạy ngay trên máy người dùng.</i></p>
+
+<h2>Vấn đề của việc tải mọi ảnh lên mạng</h2>
+
+<p>Nhiều năm qua, cách phổ biến để xóa nền trong app rất đơn giản: gửi ảnh lên máy chủ, chạy một mô hình lớn ở đó rồi trả ảnh đã tách nền về. App của mình trước đây cũng vậy. Cách này có ba cái giá mà người dùng ít khi thấy:</p>
+
+<ul>
+<li><b>Quyền riêng tư.</b> Ảnh selfie, ảnh thẻ, ảnh con nhỏ, giấy tờ: mọi người tách nền những bức ảnh rất riêng tư. Mỗi lần tải lên là một bản sao của bức ảnh nằm trên máy tính của người khác.</li>
+<li><b>Tốc độ và độ ổn định.</b> Mạng chậm thì thời gian tải lên còn lâu hơn cả thời gian AI chạy, còn mất mạng thì không dùng được.</li>
+<li><b>Chi phí.</b> Mỗi lần gọi API đều tốn tiền. Chi phí đó cuối cùng biến thành watermark, hệ thống lượt dùng hoặc gói thuê bao.</li>
+</ul>
+
+<p>Điện thoại bây giờ có bộ xử lý AI đủ nhanh để chạy mô hình phân vùng trong chưa tới một giây. Vì vậy mình làm lại app để AI chạy ngay trên máy, và ảnh không bao giờ rời khỏi máy.</p>
+
+<h2>Chạy gì, ở đâu</h2>
+
+<table border="1" cellpadding="6">
+<tr><th>Nền tảng</th><th>Mô hình</th><th>Bộ chạy</th></tr>
+<tr><td>iPhone và iPad (iOS 17+)</td><td>Tách chủ thể của Apple Vision, U²-Net làm dự phòng</td><td>Vision / Core ML</td></tr>
+<tr><td>Android (7.0+)</td><td>Mô hình phân vùng chạy trên máy</td><td>LiteRT</td></tr>
+<tr><td>Trình duyệt web</td><td>U²-Netp (4,5 MB) cho chế độ nhanh, IS-Net lượng tử hóa 8-bit (46 MB) cho viền mịn hơn</td><td>onnxruntime-web (WebAssembly)</td></tr>
+</table>
+
+<p><img src="https://removebg-ai.app/assets/shots/vi/2.webp" alt="Cọ thông minh để sửa viền chính xác trong BG Eraser AI" width="360"></p>
+
+<h2>Bài học khi chuyển đổi</h2>
+
+<h3>1. Mô hình chỉ là một nửa kết quả</h3>
+
+<p>Không mô hình nào hoàn hảo với mọi ảnh. Tóc mảnh trên nền rối, đồ thủy tinh hay người đang cầm đồ vật luôn có vài chỗ sai. Thứ người dùng thật sự cần là cách sửa nhanh: cọ xóa và cọ khôi phục, cọ thông minh bám theo viền, đũa thần và công cụ lasso. Tự sửa ba chỗ trong mười giây vẫn tốt hơn ngồi chờ một mô hình cloud "xịn hơn".</p>
+
+<p><img src="https://removebg-ai.app/assets/blog/cut-out-hair-and-fur-ba.jpg" alt="Trước và sau: lông thú được tách nền ngay trên máy" width="1200"><br><small>Trước và sau: ảnh đã tách nền bằng BG Eraser AI. Ảnh: ALMA trên Unsplash</small></p>
+
+<h3>2. So sánh mô hình bằng ảnh thật của người dùng, không phải benchmark</h3>
+
+<p>Mình thử Apple Vision với U²-Net trên đúng loại ảnh mọi người hay chỉnh: selfie, thú cưng, sản phẩm, đồ ăn, chữ ký. Với phần lớn số ảnh đó Vision cho viền sạch hơn, nên app dùng Vision trước và giữ U²-Net làm dự phòng, thay vì chọn một "người thắng" theo bài báo khoa học.</p>
+
+<h3>3. Mô hình nhỏ là đủ cho lượt đầu</h3>
+
+<p>Trên web, mô hình U²-Netp 4,5 MB cho kết quả dùng được trong một đến hai giây trên một laptop bình thường, kể cả khi chạy một luồng. Ai cần tóc mịn hơn có thể bật "Viền đẹp hơn" để tải một lần mô hình IS-Net lớn hơn và lưu trong trình duyệt. Phần lớn khách không cần đến.</p>
+
+<h3>4. Lưu đệm mô hình, đừng lưu ảnh</h3>
+
+<p>Trên trình duyệt, file mô hình được lưu bằng Cache API nên lần sau mở là chạy ngay. Còn ảnh chỉ nằm trong bộ nhớ và biến mất khi bạn đóng tab. Không có gì từ ảnh của người dùng được lưu hay gửi đi.</p>
+
+<h3>5. Chạy không cần mạng là điều người dùng nhận ra</h3>
+
+<p>Vì mọi thứ chạy ngay trên máy, app dùng được trên máy bay, khi sóng yếu hay khi tắt dữ liệu di động. Và vì không tốn tiền máy chủ cho mỗi ảnh, app không cần watermark hay hệ thống lượt dùng.</p>
+
+<h2>Phiên bản trình duyệt hoạt động thế nào</h2>
+
+<ol>
+<li>Trang web thu nhỏ ảnh về kích thước đầu vào của mô hình (320 px hoặc 1024 px).</li>
+<li>Một Web Worker đổi điểm ảnh thành tensor đã chuẩn hóa và chạy mô hình ONNX bằng onnxruntime-web.</li>
+<li>Bản đồ đầu ra được kéo về thang 0 đến 255, phóng lại kích thước gốc và dùng làm kênh alpha.</li>
+<li>Bạn tải về ảnh PNG trong suốt ở độ phân giải gốc.</li>
+</ol>
+
+<p>Phần giải thích code ngắn có ở trang dự án trên GitHub: <a href="https://github.com/DuyLeHong/removebg-ai">github.com/DuyLeHong/removebg-ai</a>. Bạn có thể thử kết quả bằng công cụ <a href="https://removebg-ai.app/vi/tool/">xóa nền ảnh online</a>.</p>
+
+<h2>Chạy trên máy có phải lúc nào cũng tốt hơn?</h2>
+
+<p>Không phải lúc nào cũng vậy. Mô hình lớn trên cloud có thể nhỉnh hơn một chút với ảnh rất khó, và dịch vụ cloud xử lý được hàng nghìn ảnh qua API. Nhưng với những việc hằng ngày trên điện thoại như <a href="https://removebg-ai.app/vi/blog/passport-photo-white-background/">ảnh thẻ</a>, <a href="https://removebg-ai.app/vi/blog/product-photos-white-background/">ảnh sản phẩm</a>, <a href="https://removebg-ai.app/vi/blog/photo-to-sticker/">sticker</a> hay <a href="https://removebg-ai.app/vi/blog/professional-profile-picture/">ảnh đại diện</a>, AI trên máy nhanh, riêng tư và đủ tốt, còn công cụ thủ công lo phần còn lại. Bài so sánh chi tiết ở đây: <a href="https://removebg-ai.app/vi/blog/on-device-vs-cloud-background-removal/">Xóa nền trên thiết bị hay trên cloud</a>.</p>
+
+<h2>Dùng thử BG Eraser AI</h2>
+
+<p>BG Eraser AI xóa nền mọi ảnh chỉ với một chạm, ngay trên máy của bạn. Ảnh PNG trong suốt, không watermark. App có trên <a href="https://apps.apple.com/app/id1415773887">App Store</a> ("Xoá Nền Ảnh AI - Tách Nền"), <a href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025&amp;hl=vi">Google Play</a> ("Xóa Phông Nền Ảnh - Tách Nền") và trên web tại <a href="https://removebg-ai.app/vi/">removebg-ai.app</a>, với 45 ngôn ngữ.</p>
