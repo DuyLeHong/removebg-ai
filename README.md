@@ -9,7 +9,8 @@
   <a href="https://removebg-ai.app/tool/">Remove background online</a> ·
   <a href="https://apps.apple.com/app/id1415773887">App Store</a> ·
   <a href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025">Google Play</a> ·
-  <a href="https://removebg-ai.app/blog/">Guides</a>
+  <a href="https://removebg-ai.app/blog/">Guides</a> ·
+  <a href="https://duylehong.github.io/removebg-ai/">Project page</a>
 </p>
 
 ![Before and after: hair and fur cut out cleanly](images/cut-out-hair-and-fur-before-after.jpg)
