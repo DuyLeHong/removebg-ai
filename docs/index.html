@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BG Eraser AI: project page, examples and how on-device background removal works</title>
+<meta name="description" content="BG Eraser AI removes the background from any photo in one tap, right on your device. Transparent PNG, no watermark. Web, iPhone, iPad and Android.">
+<link rel="canonical" href="https://duylehong.github.io/removebg-ai/">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="BG Eraser AI: project page">
+<meta property="og:description" content="Remove the background from any photo in one tap, right on your device. Transparent PNG, no watermark.">
+<meta property="og:image" content="https://duylehong.github.io/removebg-ai/img/cut-out-hair-and-fur-before-after.jpg">
+<meta property="og:url" content="https://duylehong.github.io/removebg-ai/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BG Eraser AI","url":"https://removebg-ai.app/","applicationCategory":"MultimediaApplication","operatingSystem":"iOS 17+, Android 7.0+, Web","description":"BG Eraser AI removes the background from any photo in one tap, right on your device. Transparent PNG, no watermark. Web, iPhone, iPad and Android.","image":"https://duylehong.github.io/removebg-ai/img/icon-512.png","author":{"@type":"Person","name":"Duy Le","url":"https://github.com/DuyLeHong"},"sameAs":["https://apps.apple.com/app/id1415773887","https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025","https://github.com/DuyLeHong/removebg-ai"]}
+</script>
+<style>
+:root{--ink:#1d2330;--mut:#5b6474;--acc:#0e8f84;--bg:#f6f8fa;--card:#fff;--line:#e3e7ec}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(135deg,#0e8f84,#2a6fdb);color:#fff;padding:48px 20px 56px;text-align:center}
+header img{width:88px;height:88px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+header h1{margin:16px 0 8px;font-size:2.1rem}header p{max-width:640px;margin:0 auto 20px;opacity:.95}
+.btns a{display:inline-block;margin:6px;padding:11px 20px;border-radius:999px;background:#fff;color:var(--acc);font-weight:600;text-decoration:none}
+.btns a.alt{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.6)}
+main{max-width:920px;margin:0 auto;padding:8px 20px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin:24px 0}
+h2{margin-top:0;font-size:1.45rem}a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+figure{margin:0}figure img{width:100%;border-radius:12px;display:block}figcaption{font-size:.9rem;color:var(--mut);margin-top:6px}
+.shots{display:flex;gap:12px;overflow-x:auto}.shots img{height:360px;border-radius:14px}
+ol li,ul li{margin:6px 0}.langs{columns:4 150px;padding-left:18px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<img src="img/icon-512.png" alt="BG Eraser AI icon" width="88" height="88">
+<h1>BG Eraser AI</h1>
+<p>BG Eraser AI removes the background from any photo in one tap, right on your device. Transparent PNG, no watermark. Web, iPhone, iPad and Android.</p>
+<div class="btns">
+<a href="https://removebg-ai.app/">Visit removebg-ai.app</a>
+<a class="alt" href="https://removebg-ai.app/tool/">Remove background online</a>
+<a class="alt" href="https://apps.apple.com/app/id1415773887">App Store</a>
+<a class="alt" href="https://play.google.com/store/apps/details?id=com.hdpsolution.changebackground2025">Google Play</a>
+</div>
+</header>
+<main>
+
+<section>
+<h2>About this project</h2>
+<p>I'm Duy Le, and I build <a href="https://removebg-ai.app/">BG Eraser AI</a>. This page collects examples, technical notes and links for the project. The apps have more than 840,000 downloads and work in 45 languages; the website is available in 47.</p>
+<p>The idea is simple: background removal should not require uploading your photos. The AI model runs on your phone or inside your browser, so it is fast, it works offline in the apps, and there is no per-image cost that turns into a watermark.</p>
+<ul>
+<li>One-tap removal for people, pets, products, logos and objects</li>
+<li>Erase and restore brushes, a smart edge brush, magic wand and lasso for fine edges</li>
+<li>New backgrounds: colors, gradients, blur or your own photo</li>
+<li>Transparent PNG or JPG at full resolution, up to 20 photos at once</li>
+<li>No watermark and no in-app purchases (the mobile apps show ads)</li>
+</ul>
+</section>
+
+<section>
+<h2>Before and after</h2>
+<div class="grid">
+<figure><img src="img/cut-out-hair-and-fur-before-after.jpg" alt="Before and after: dog fur cut out" loading="lazy"><figcaption>Fur and hair: <a href="https://removebg-ai.app/blog/cut-out-hair-and-fur/">how to cut out hair cleanly</a></figcaption></figure>
+<figure><img src="img/change-photo-background-before-after.jpg" alt="Before and after: new photo background" loading="lazy"><figcaption>New background: <a href="https://removebg-ai.app/blog/change-photo-background/">change a photo background</a></figcaption></figure>
+<figure><img src="img/professional-profile-picture-before-after.jpg" alt="Before and after: profile picture" loading="lazy"><figcaption>Portraits: <a href="https://removebg-ai.app/blog/professional-profile-picture/">professional profile picture</a></figcaption></figure>
+<figure><img src="img/transparent-logo-signature-before-after.jpg" alt="Before and after: transparent signature" loading="lazy"><figcaption>Logos and signatures: <a href="https://removebg-ai.app/blog/transparent-logo-signature/">make them transparent</a></figcaption></figure>
+<figure><img src="img/youtube-thumbnail-cutout-before-after.jpg" alt="Before and after: cutout for a YouTube thumbnail" loading="lazy"><figcaption>Creators: <a href="https://removebg-ai.app/blog/youtube-thumbnail-cutout/">YouTube thumbnail cutout</a></figcaption></figure>
+</div>
+<p style="font-size:.9rem;color:#5b6474">Source photos from Unsplash (ALMA, Mike Kilcoyne, Christina @ wocintechchat.com, Scott Graham, Gianandrea Villa). Backgrounds removed with BG Eraser AI.</p>
+</section>
+
+<section>
+<h2>The app</h2>
+<div class="shots">
+<img src="img/screen-1.webp" alt="Remove backgrounds in one tap" loading="lazy">
+<img src="img/screen-2.webp" alt="Fix every edge with precise tools" loading="lazy">
+<img src="img/screen-3.webp" alt="Swap in any background" loading="lazy">
+<img src="img/screen-4.webp" alt="Clean product photos in seconds" loading="lazy">
+</div>
+<p>Watch it in action: <a href="https://youtu.be/pVNEcx7BJ5E">iPhone and iPad video</a> · <a href="https://youtu.be/Htod21xU4bc">Android video</a>.</p>
+</section>
+
+<section>
+<h2>How on-device removal works</h2>
+<ol>
+<li><b>Segmentation.</b> A neural network predicts, for every pixel, how likely it is to be part of the main subject. On iPhone this is Apple's Vision framework (iOS 17+) with U²-Net as a fallback; on Android it is an on-device model run with LiteRT; on the web it is U²-Netp or a quantized IS-Net model run with onnxruntime-web.</li>
+<li><b>Soft mask.</b> The prediction becomes a grey-scale mask. Keeping the soft grey values, instead of cutting at 50%, is what makes hair and fur look natural.</li>
+<li><b>Full resolution.</b> The mask is computed at a small size (320 or 1024 px) and scaled back to the original photo, so the saved PNG keeps all your pixels.</li>
+<li><b>Manual touch-up.</b> No model is perfect, so the apps add brushes, a magic wand and a lasso to fix the last few spots in seconds.</li>
+</ol>
+<p>Code notes: <a href="https://gist.github.com/DuyLeHong/c4ee9ede1a01c373af9cb1d36dded904">remove image backgrounds in the browser with onnxruntime-web</a> · <a href="https://github.com/DuyLeHong/removebg-ai">repository</a> · <a href="https://removebg-ai.app/blog/on-device-vs-cloud-background-removal/">on-device vs cloud background removal</a>.</p>
+</section>
+
+<section>
+<h2>Guides</h2>
+<ul>
+<li><a href="https://removebg-ai.app/blog/remove-background-from-photo-guide/">How to remove the background from a photo: the complete guide</a></li>
+<li><a href="https://removebg-ai.app/blog/transparent-png-on-phone/">How to make a transparent PNG on iPhone or Android</a></li>
+<li><a href="https://removebg-ai.app/blog/passport-photo-white-background/">Passport or ID photo with a white background at home</a></li>
+<li><a href="https://removebg-ai.app/blog/product-photos-white-background/">Product photos with a white background for online sellers</a></li>
+<li><a href="https://removebg-ai.app/blog/photo-to-sticker/">Turn a photo into a sticker on your phone</a></li>
+<li><a href="https://removebg-ai.app/blog/">All guides</a> · <a href="https://bg-eraser-ai-guides.blogspot.com/">BG Eraser AI blog</a></li>
+</ul>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<details><summary>Are my photos uploaded?</summary><p>No. In the apps and in the <a href="https://removebg-ai.app/tool/">web tool</a> the AI runs on your own device. Only the model file is downloaded; your photo stays with you.</p></details>
+<details><summary>Is there a watermark?</summary><p>No. The result is saved without a watermark, as a transparent PNG or a JPG.</p></details>
+<details><summary>Why are the store names different?</summary><p>It is the same app. On the App Store it is listed as "Background Eraser &amp; Remover AI", on Google Play as "Remove BG: Background Eraser", and many countries see a translated name.</p></details>
+<details><summary>Which devices are supported?</summary><p>iPhone and iPad with iOS 17 or later, Android 7.0 or later, and any modern browser for the web version.</p></details>
+<details><summary>How do I contact the developer?</summary><p>Email support@hdpsolutions.com. Privacy policy: <a href="https://duylehong.github.io/onet-game/bg-privacy-policy.html">duylehong.github.io/onet-game/bg-privacy-policy.html</a>.</p></details>
+</section>
+
+<section>
+<h2>BG Eraser AI in your language</h2>
+<ul class="langs">
+<li><a href="https://removebg-ai.app/" hreflang="en" lang="en">English</a></li>
+<li><a href="https://removebg-ai.app/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+<li><a href="https://removebg-ai.app/zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
+<li><a href="https://removebg-ai.app/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li>
+<li><a href="https://removebg-ai.app/ja/" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="https://removebg-ai.app/ko/" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="https://removebg-ai.app/de/" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="https://removebg-ai.app/fr/" hreflang="fr" lang="fr">Français</a></li>
+<li><a href="https://removebg-ai.app/es/" hreflang="es" lang="es">Español</a></li>
+<li><a href="https://removebg-ai.app/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="https://removebg-ai.app/pt-pt/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li>
+<li><a href="https://removebg-ai.app/it/" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="https://removebg-ai.app/ru/" hreflang="ru" lang="ru">Русский</a></li>
+<li><a href="https://removebg-ai.app/uk/" hreflang="uk" lang="uk">Українська</a></li>
+<li><a href="https://removebg-ai.app/tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+<li><a href="https://removebg-ai.app/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+<li><a href="https://removebg-ai.app/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></li>
+<li><a href="https://removebg-ai.app/th/" hreflang="th" lang="th">ไทย</a></li>
+<li><a href="https://removebg-ai.app/hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+<li><a href="https://removebg-ai.app/ar/" hreflang="ar" lang="ar">العربية</a></li>
+<li><a href="https://removebg-ai.app/he/" hreflang="he" lang="he">עברית</a></li>
+<li><a href="https://removebg-ai.app/fa/" hreflang="fa" lang="fa">فارسی</a></li>
+<li><a href="https://removebg-ai.app/ur/" hreflang="ur" lang="ur">اردو</a></li>
+<li><a href="https://removebg-ai.app/nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+<li><a href="https://removebg-ai.app/pl/" hreflang="pl" lang="pl">Polski</a></li>
+<li><a href="https://removebg-ai.app/sv/" hreflang="sv" lang="sv">Svenska</a></li>
+<li><a href="https://removebg-ai.app/da/" hreflang="da" lang="da">Dansk</a></li>
+<li><a href="https://removebg-ai.app/no/" hreflang="no" lang="nb">Norsk</a></li>
+<li><a href="https://removebg-ai.app/fi/" hreflang="fi" lang="fi">Suomi</a></li>
+<li><a href="https://removebg-ai.app/cs/" hreflang="cs" lang="cs">Čeština</a></li>
+<li><a href="https://removebg-ai.app/sk/" hreflang="sk" lang="sk">Slovenčina</a></li>
+<li><a href="https://removebg-ai.app/ro/" hreflang="ro" lang="ro">Română</a></li>
+<li><a href="https://removebg-ai.app/hu/" hreflang="hu" lang="hu">Magyar</a></li>
+<li><a href="https://removebg-ai.app/el/" hreflang="el" lang="el">Ελληνικά</a></li>
+<li><a href="https://removebg-ai.app/bg/" hreflang="bg" lang="bg">Български</a></li>
+<li><a href="https://removebg-ai.app/hr/" hreflang="hr" lang="hr">Hrvatski</a></li>
+<li><a href="https://removebg-ai.app/sl/" hreflang="sl" lang="sl">Slovenščina</a></li>
+<li><a href="https://removebg-ai.app/ca/" hreflang="ca" lang="ca">Català</a></li>
+<li><a href="https://removebg-ai.app/bn/" hreflang="bn" lang="bn">বাংলা</a></li>
+<li><a href="https://removebg-ai.app/gu/" hreflang="gu" lang="gu">ગુજરાતી</a></li>
+<li><a href="https://removebg-ai.app/kn/" hreflang="kn" lang="kn">ಕನ್ನಡ</a></li>
+<li><a href="https://removebg-ai.app/ml/" hreflang="ml" lang="ml">മലയാളം</a></li>
+<li><a href="https://removebg-ai.app/mr/" hreflang="mr" lang="mr">मराठी</a></li>
+<li><a href="https://removebg-ai.app/or/" hreflang="or" lang="or">ଓଡ଼ିଆ</a></li>
+<li><a href="https://removebg-ai.app/pa/" hreflang="pa" lang="pa">ਪੰਜਾਬੀ</a></li>
+<li><a href="https://removebg-ai.app/ta/" hreflang="ta" lang="ta">தமிழ்</a></li>
+<li><a href="https://removebg-ai.app/te/" hreflang="te" lang="te">తెలుగు</a></li>
+</ul>
+</section>
+</main>
+<footer>BG Eraser AI · made by <a href="https://github.com/DuyLeHong">Duy Le</a> · <a href="https://removebg-ai.app/">removebg-ai.app</a></footer>
+</body>
+</html>
