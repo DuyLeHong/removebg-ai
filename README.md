@@ -23,7 +23,7 @@
 - **Precise manual tools**: erase and restore brushes, a smart edge brush, magic wand and lasso.
 - **Transparent PNG or JPG** at full resolution, up to 20 photos at once.
 - **New backgrounds**: colors, gradients, blur or your own photo.
-- **No watermark, no in-app purchases** (the apps show ads). 45 languages, 840,000+ downloads.
+- **No watermark, no in-app purchases**. 45 languages, 840,000+ downloads.
 
 On the stores the apps have their own names:
 
